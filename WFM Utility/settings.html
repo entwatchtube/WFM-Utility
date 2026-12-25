@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WFM Utility — Settings</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="content.css">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body class="wfmu-page">
+  <div class="st-layout">
+    <nav class="st-side-nav" id="st-side-nav"></nav>
+
+    <div class="st-content" id="st-content">
+      <div class="st-sticky-top">
+        <div class="st-title-line">
+          <h1>⚙️ Settings</h1>
+          <span class="st-faq" role="button" tabindex="0" aria-label="How to prevent Dark Reader from affecting the widget and panel (click to keep the card open)" data-wfmu-tip-pin data-wfmu-tip-title="How to prevent Dark Reader from affecting the widget and panel" data-wfmu-tip="1. Open Dark Reader → All settings → Advanced → Developer tools → Dynamic theme editor → Full editor.
+2. Scroll to the bottom of the editor (keep everything already there) and add these lines exactly:
+================================
+warframe.market
+IGNORE INLINE STYLE
+#wfmu-ph-panel
+#wfmu-ph-panel *
+#wfmu-wl-widget
+#wfmu-wl-widget *
+.wfmu-tip
+.wfmu-tip *
+================================
+3. Click Apply, then refresh warframe.market.
+Dark Reader keeps recolouring the website itself, but leaves this extension's panel, widget and tooltips alone."><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><circle cx="12" cy="17.8" r="0.7" fill="currentColor"/></svg></span>
+        </div>
+        <input type="text" id="st-search" class="wfmu-search-box" placeholder="Search settings… (e.g. 'chart', 'button', 'watchlist')">
+        <button id="st-reset-all" class="wfmu-link-btn">Reset everything to default</button>
+      </div>
+
+      <!-- Hierarchy: every box below is one level of the tree. Boxes nest;
+           the small cards inside are the individual (lowest-level) settings. -->
+      <section class="st-group st-general" id="st-general" data-nav="general" data-depth="0">
+        <header class="st-group-head"><span class="st-group-label">General</span></header>
+        <div class="st-group-body">
+          <div class="st-general-grid">
+            <section class="st-section" id="st-presets" data-nav="st-presets" data-depth="1">
+              <h2>Presets</h2>
+              <div class="st-field">
+                <span class="st-field-label">Saved presets</span>
+                <div class="st-field-controls">
+                  <select id="st-preset-select"><option value="__default__">Default</option></select>
+                  <button type="button" id="st-preset-edit" class="st-icon-btn st-ib-edit" title="Rename this preset" aria-label="Rename this preset"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+                  <button type="button" id="st-preset-apply" class="st-icon-btn st-ib-apply" title="Apply this preset" aria-label="Apply this preset"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></button>
+                  <button type="button" id="st-preset-delete" class="st-icon-btn st-ib-delete" title="Delete this preset" aria-label="Delete this preset"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+                </div>
+              </div>
+              <div class="st-field">
+                <span class="st-field-label">Save current setup as</span>
+                <div class="st-field-controls">
+                  <input type="text" id="st-preset-name" placeholder="Preset name">
+                  <button id="st-preset-save" class="wfmu-btn">Save</button>
+                </div>
+              </div>
+              <div class="st-field">
+                <span class="st-field-label">Share as a JSON file</span>
+                <div class="st-field-controls">
+                  <button id="st-preset-export" class="wfmu-btn" title="Download your current setup as a .json file">⬇ Export current</button>
+                  <button id="st-preset-import" class="wfmu-btn" title="Load presets from a .json file made by Export">⬆ Import</button>
+                  <input type="file" id="st-preset-import-file" accept=".json,application/json" hidden>
+                </div>
+                <span class="st-hint" id="st-preset-status"></span>
+              </div>
+            </section>
+
+            <section class="st-section" id="st-widget-pos" data-nav="st-widget-pos" data-depth="1">
+              <h2>Widget Position</h2>
+              <div class="st-field">
+                <span class="st-field-label">Corner</span>
+                <div class="st-field-controls">
+                  <select id="st-wl-corner">
+                    <option value="bottom-right">Bottom right</option>
+                    <option value="bottom-left">Bottom left</option>
+                    <option value="top-right">Top right</option>
+                    <option value="top-left">Top left</option>
+                  </select>
+                  <button type="button" class="st-prop-reset" data-reset-icon data-pos-reset="corner" title="Reset to default"></button>
+                </div>
+              </div>
+              <div class="st-field">
+                <span class="st-field-label" id="st-wl-offx-label">Distance from the left edge</span>
+                <div class="st-field-controls">
+                  <input type="number" id="st-wl-offx" min="0">
+                  <span class="st-unit" id="st-wl-offx-unit">px</span>
+                  <button type="button" class="st-prop-reset" data-reset-icon data-pos-reset="offsetX" title="Reset to default"></button>
+                </div>
+              </div>
+              <div class="st-field">
+                <span class="st-field-label" id="st-wl-offy-label">Distance from the bottom edge</span>
+                <div class="st-field-controls">
+                  <input type="number" id="st-wl-offy" min="0">
+                  <span class="st-unit" id="st-wl-offy-unit">px</span>
+                  <button type="button" class="st-prop-reset" data-reset-icon data-pos-reset="offsetY" title="Reset to default"></button>
+                </div>
+              </div>
+              <div class="st-field">
+                <span class="st-field-label">Unit (used by both distances)</span>
+                <div class="st-field-controls">
+                  <select id="st-wl-unit">
+                    <option value="px">px</option>
+                    <option value="%">%</option>
+                    <option value="em">em</option>
+                  </select>
+                  <button type="button" class="st-prop-reset" data-reset-icon data-pos-reset="unit" title="Reset to default"></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="st-section" id="st-tradeflip" data-nav="st-tradeflip" data-depth="1">
+              <h2>Trade Flip</h2>
+              <div class="st-field">
+                <span class="st-field-label">Full scanner: min. gap below average</span>
+                <div class="st-field-controls">
+                  <input type="number" id="st-tf-threshold" min="1"><span class="st-unit">p</span>
+                  <button type="button" class="st-prop-reset" data-reset-icon data-tf-reset="threshold" title="Reset to default"></button>
+                </div>
+              </div>
+              <div class="st-field">
+                <span class="st-field-label">Mini flip (in Price History): min. gap</span>
+                <div class="st-field-controls">
+                  <input type="number" id="st-mini-flip-threshold" min="1"><span class="st-unit">p</span>
+                  <button type="button" class="st-prop-reset" data-reset-icon data-tf-reset="mini" title="Reset to default"></button>
+                </div>
+              </div>
+              <div class="st-field">
+                <span class="st-field-label">Results grid: columns</span>
+                <div class="st-field-controls">
+                  <input type="number" id="st-tf-grid-columns" min="1" max="8">
+                  <button type="button" class="st-prop-reset" data-reset-icon data-tf-reset="cols" title="Reset to default"></button>
+                </div>
+              </div>
+            </section>
+
+            <section class="st-section" id="st-bundlefinder" data-nav="st-bundlefinder" data-depth="1">
+              <h2>Bundle Finder</h2>
+              <div class="st-field">
+                <span class="st-field-label">Deal cards: columns (filled left to right, then top to bottom)</span>
+                <div class="st-field-controls">
+                  <input type="number" id="st-bf-columns" min="1" max="4">
+                  <button type="button" class="st-prop-reset" data-reset-icon data-bf-reset="cols" title="Reset to default"></button>
+                </div>
+                <span class="st-hint">On a narrow window the cards drop to one column by themselves.</span>
+              </div>
+              <div class="st-field">
+                <span class="st-field-label">Deals per seller: at most (a seller listing an item in several versions makes several deals)</span>
+                <div class="st-field-controls">
+                  <input type="number" id="st-bf-maxper" min="1" max="200">
+                  <button type="button" class="st-prop-reset" data-reset-icon data-bf-reset="max" title="Reset to default"></button>
+                </div>
+                <span class="st-hint">The cheapest combinations are shown first.</span>
+              </div>
+            </section>
+
+            <section class="st-section st-chart-section" id="st-chart-style" data-nav="st-chart-style" data-depth="1">
+              <h2>Chart Appearance</h2>
+              <div class="st-field">
+                <span class="st-field-label">Chart style</span>
+                <div class="st-field-controls">
+                  <button type="button" class="st-dd-btn" id="st-chart-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span id="st-chart-dd-label"></span><svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <button type="button" class="st-prop-reset" data-reset-icon id="st-chart-style-reset" title="Reset to default"></button>
+                </div>
+              </div>
+              <ul class="st-dd-list" id="st-chart-dd-list" role="listbox" hidden></ul>
+              <div class="st-chart-preview">
+                <div class="wfmu-chart-wrap" id="st-chart-preview" data-wfmu-theme="ph_chart_area"></div>
+              </div>
+              <span class="st-hint">Preview with sample data — hover a style in the list to try it.</span>
+              <div class="st-chart-opts" id="st-chart-opts"></div>
+            </section>
+
+            <section class="st-section" id="st-shades" data-nav="st-shades" data-depth="1">
+              <h2>Section Shades</h2>
+              <p class="st-hint" style="margin:0 0 10px;">Pick the colour of the outermost box; every nested level is darker by the same amount.</p>
+              <div class="st-field">
+                <span class="st-field-label">Start color</span>
+                <div class="st-field-controls">
+                  <input type="color" id="st-shade-color">
+                  <button type="button" class="st-prop-reset" data-reset-icon id="st-shade-reset" title="Reset to default"></button>
+                </div>
+              </div>
+              <div class="st-field">
+                <span class="st-field-label">Darkening per level</span>
+                <div class="st-field-controls">
+                  <input type="range" id="st-shade-step" min="0" max="100" step="0.5" style="flex:1;min-width:60px;max-width:150px">
+                  <input type="number" id="st-shade-step-val" min="0" max="100" step="0.01" data-wheel-step="1"><span class="st-unit">%</span>
+                  <button type="button" class="st-prop-reset" data-reset-icon id="st-shade-step-reset" title="Reset to default"></button>
+                </div>
+              </div>
+              <div class="st-row" id="st-shade-preview" style="gap:4px"></div>
+            </section>
+
+            <section class="st-section" id="st-misc" data-nav="st-misc" data-depth="1">
+              <h2>Misc</h2>
+              <div class="st-misc-body">
+              <div class="st-field st-misc-part">
+                <h3 class="st-sub-title">Glow</h3>
+                <span class="st-field-label">Intensity — how much clickable text glows on hover (0 = none, 100 = strongest)</span>
+                <div class="st-field-controls">
+                  <input type="range" id="st-glow" min="0" max="100" step="1" style="flex:1;min-width:60px;max-width:150px">
+                  <input type="number" id="st-glow-val" min="0" max="100" step="1">
+                  <button type="button" class="st-prop-reset" data-reset-icon id="st-glow-reset" title="Reset to default"></button>
+                </div>
+                <span class="st-glow-demo" id="st-glow-demo">Hover over this text to preview the glow</span>
+              </div>
+              <div class="st-field st-misc-part">
+                <h3 class="st-sub-title">Dim</h3>
+                <span class="st-field-label">How much clickable text and icons fade until hovered (0 = no dim, 100 = strongest)</span>
+                <div class="st-field-controls">
+                  <input type="range" id="st-dim" min="0" max="100" step="1" style="flex:1;min-width:60px;max-width:150px">
+                  <input type="number" id="st-dim-val" min="0" max="100" step="1">
+                  <button type="button" class="st-prop-reset" data-reset-icon id="st-dim-reset" title="Reset to default"></button>
+                </div>
+                <span class="st-dim-demo" id="st-dim-demo">Hover over this text to see it brighten</span>
+              </div>
+              <div class="st-field st-misc-part">
+                <h3 class="st-sub-title">Highlight</h3>
+                <span class="st-field-label">The border that fades in and out around a section for about 2 seconds after you click it in the sidebar</span>
+                <div class="st-field-controls">
+                  <input type="color" id="st-flash-color" value="#39ff14">
+                  <button type="button" class="wfmu-btn" id="st-flash-test" title="Flash this section to preview the colour">Test</button>
+                  <button type="button" class="st-prop-reset" data-reset-icon id="st-flash-reset" title="Reset to default"></button>
+                </div>
+              </div>
+              <div class="st-field st-misc-part">
+                <h3 class="st-sub-title">Scrollbar box</h3>
+                <span class="st-field-label">The strip behind the thin scrollbar (every page, incl. warframe.market)</span>
+                <div class="st-field-controls">
+                  <select id="st-sbtrack-mode">
+                    <option value="match">Match the page background (default)</option>
+                    <option value="black">Black</option>
+                    <option value="transparent">Transparent</option>
+                    <option value="custom">Custom colour</option>
+                  </select>
+                  <input type="color" id="st-sbtrack-color" value="#000000" title="Custom colour">
+                  <button type="button" class="st-prop-reset" data-reset-icon id="st-sbtrack-reset" title="Reset to default"></button>
+                </div>
+                <span class="st-hint">Match = the page's own background colour, sampled next to the bar: one flat colour (a native scrollbar cannot show a gradient or image). Transparent shows whatever is behind the bar, which can be plain white.</span>
+              </div>
+              <div class="st-field st-misc-part">
+                <h3 class="st-sub-title">Cross-platform</h3>
+                <span class="st-field-label">Also include the orders of players on PlayStation, Xbox and mobile who have crossplay on (Nintendo Switch players are never included). One tick box per place:</span>
+                <div class="st-field-controls"><label class="st-chk"><input type="checkbox" id="st-xp-bundle"> Bundle Finder</label><button type="button" class="st-prop-reset" data-reset-icon data-xp-reset="bundle" title="Reset to default"></button></div>
+                <div class="st-field-controls"><label class="st-chk"><input type="checkbox" id="st-xp-tradeflip"> Trade Flip</label><button type="button" class="st-prop-reset" data-reset-icon data-xp-reset="tradeflip" title="Reset to default"></button></div>
+                <div class="st-field-controls"><label class="st-chk"><input type="checkbox" id="st-xp-toporder"> Top buyer / seller (item page header)</label><button type="button" class="st-prop-reset" data-reset-icon data-xp-reset="toporder" title="Reset to default"></button></div>
+                <div class="st-field-controls"><label class="st-chk"><input type="checkbox" id="st-xp-panel"> Price History panel (supply / demand and the mini trade flip)</label><button type="button" class="st-prop-reset" data-reset-icon data-xp-reset="panel" title="Reset to default"></button></div>
+                <span class="st-hint">Ticking a place takes effect the next time that page or scan loads its orders.</span>
+              </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <div id="st-categories"></div>
+    </div>
+  </div>
+
+  <script src="theme-schema.js"></script>
+  <script src="prime-list.js"></script>
+  <script src="shared.js"></script>
+  <script src="settings-info.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

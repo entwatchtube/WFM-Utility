@@ -1,0 +1,259 @@
+/* ============================================================
+   Settings page. Layout idea (from the hierarchy diagram): every level of
+   the tree is a ROUNDED BOX that contains its children; the lowest-level
+   settings are the small cards inside the boxes. Each deeper level has its
+   own tint, so you always see which box you are inside. Toggles and reset
+   buttons sit right next to the names.
+   ============================================================ */
+.st-layout { padding: 0; }
+
+:root { --st-sidebar-w: 260px; }
+
+/* ---- sidebar: fixed, nested, auto-width up to a cap, then wraps ---- */
+.st-side-nav {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--st-sidebar-w);
+  overflow-y: auto; background: #12151c;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  padding: 16px 10px; box-sizing: border-box; z-index: 20;
+}
+.st-side-nav a {
+  display: block; padding: 6px 10px; font-size: 12px; color: #9aa4b2; text-decoration: none;
+  border-radius: 6px; border-left: 2px solid transparent;
+  white-space: normal; overflow-wrap: break-word; line-height: 1.3;
+  transition: color 0.08s, background 0.08s, border-color 0.08s;
+}
+.st-side-nav a:hover { color: #e6e8eb; background: rgba(255,255,255,0.06); }
+/* leaves sit under their group's TITLE text (arrow + gap = 26px), one step in from it at every level — including General */
+.st-side-nav .st-nav-leaf a { padding-left: 26px; }
+.st-side-nav a.st-nav-active,
+.st-nav-group-head.st-nav-active { color: #5ec8d0; background: rgba(94,200,208,0.14); font-weight: 600; border-left-color: #5ec8d0; }
+.st-nav-group-head.st-nav-parent-active { color: #b9eef2; border-left-color: rgba(94,200,208,0.45); }
+
+.st-nav-group, .st-nav-leaf { padding-left: calc(var(--st-nav-depth, 0) * 12px); }
+.st-nav-group-head {
+  width: 100%; display: flex; align-items: center; gap: 6px;
+  background: none; border: none; border-left: 2px solid transparent;
+  color: #e6e8eb; font-size: 12px; font-weight: 600; text-align: left;
+  padding: 7px 8px; cursor: pointer; border-radius: 6px;
+  white-space: normal; overflow-wrap: break-word; line-height: 1.3;
+  transition: color 0.08s, background 0.08s, border-color 0.08s;
+}
+.st-nav-group-head:hover { background: rgba(255,255,255,0.05); }
+.st-nav-group-arrow { display: inline-flex; opacity: 0.6; transition: transform 0.12s; flex-shrink: 0; }
+.st-nav-group.st-nav-group-open > .st-nav-group-head > .st-nav-group-arrow { transform: rotate(90deg); }
+.st-nav-group-body { display: none; flex-direction: column; }
+.st-nav-group.st-nav-group-open > .st-nav-group-body { display: flex; }
+
+/* ---- content ---- */
+.st-content { margin-left: var(--st-sidebar-w); padding: 20px 24px 120px; max-width: none; box-sizing: border-box; }
+.st-sticky-top { position: sticky; top: 0; background: #0d0f14; padding: 6px 0 14px; z-index: 15; }
+.st-sticky-top h1 { margin: 0; font-size: 20px; }
+/* the title line: "Settings" on the left, the Dark Reader F.A.Q. icon at the right end of the same line */
+.st-title-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.st-sticky-top .wfmu-link-btn { display: inline-block; margin-top: 8px; }
+
+/* ---- nested boxes ---- */
+.st-group {
+  /* shades come from --st-c0..--st-c7 (set in settings.js from the Section Shades setting):
+     one start colour, darkening by the same amount at every level */
+  --st-bg: var(--st-c0, #4d7fb2); --st-bd: rgba(255,255,255,0.12);
+  border: 1px solid var(--st-bd);
+  background: var(--st-bg);
+  border-radius: 18px; padding: 12px 14px 14px; margin: 0 0 14px;
+  scroll-margin-top: 90px; box-sizing: border-box;
+}
+.st-group[data-depth="0"] { --st-bg: var(--st-c0, #4d7fb2); border-radius: 22px; padding: 14px 16px 16px; }
+.st-group[data-depth="1"] { --st-bg: var(--st-c1, #3f6891); }
+.st-group[data-depth="2"] { --st-bg: var(--st-c2, #315171); }
+.st-group[data-depth="3"] { --st-bg: var(--st-c3, #233a51); }
+.st-group[data-depth="4"] { --st-bg: var(--st-c4, #152330); }
+.st-group > .st-group-body > .st-group:last-child { margin-bottom: 0; }
+
+.st-group-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.st-group-head .st-group-label { font-weight: 700; color: #f0f3f7; font-size: 15px; }
+.st-group[data-depth="1"] > .st-group-head .st-group-label { font-size: 14px; }
+.st-group[data-depth="2"] > .st-group-head .st-group-label,
+.st-group[data-depth="3"] > .st-group-head .st-group-label,
+.st-group[data-depth="4"] > .st-group-head .st-group-label { font-size: 13px; }
+.st-crumb { font-size: 10.5px; color: rgba(255,255,255,0.62); letter-spacing: 0.2px; }
+/* F.A.Q. icon at the right end of the main "Settings" title line; hover shows the Dark Reader steps */
+.st-faq { position: relative; z-index: 3; display: inline-flex; align-items: center; flex: 0 0 auto; color: #e9f2fb; opacity: 0.85; cursor: pointer; }
+.st-faq:hover { opacity: 1; }
+/* while its card is pinned open (click) the icon stays lit */
+.st-faq.wfmu-tip-pinned-src { opacity: 1; color: #5ec8d0; }
+.st-group-head .st-crumb { margin-left: 4px; }
+
+/* general (static) sections live in a small grid inside the General box */
+.st-general-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 10px; }
+.st-section { background: var(--st-c1, #3f6891); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 14px; scroll-margin-top: 90px; }
+.st-section h2 { font-size: 12.5px; margin: 0 0 10px; color: #f0f3f7; text-transform: uppercase; letter-spacing: 0.4px; }
+.st-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 12.5px; flex-wrap: wrap; }
+.st-row label { min-width: 150px; opacity: 0.85; }
+.st-row input[type="number"] { width: 60px; background: #171b23; border: 1px solid #2a303c; color: inherit; border-radius: 5px; padding: 4px 6px; }
+.st-row input[type="text"] { background: #171b23; border: 1px solid #2a303c; color: inherit; border-radius: 5px; padding: 4px 6px; flex: 1; min-width: 120px; }
+.st-row select { background: #171b23; border: 1px solid #2a303c; color: inherit; border-radius: 5px; padding: 4px 6px; }
+.st-row input[type="color"] { width: 32px; height: 24px; border: none; padding: 0; background: none; cursor: pointer; }
+.st-row .wfmu-btn { padding: 5px 12px; font-size: 12px; }
+
+/* General sections: every setting is a small label with its controls on ONE line underneath, so nothing wraps
+   into the wrong place (the old label-then-controls row did). */
+.st-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+.st-field:last-child { margin-bottom: 0; }
+.st-field-label { font-size: 11.5px; opacity: 0.82; line-height: 1.3; }
+.st-field-controls { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; }
+.st-field-controls select, .st-field-controls input[type="text"] { flex: 1 1 auto; min-width: 0; background: #171b23; border: 1px solid #2a303c; color: inherit; border-radius: 5px; padding: 5px 7px; font-size: 12.5px; }
+.st-field-controls input[type="number"] { width: 70px; flex: 0 0 auto; background: #171b23; border: 1px solid #2a303c; color: inherit; border-radius: 5px; padding: 5px 6px; text-align: center; font-size: 12.5px; }
+.st-field-controls input[type="color"] { width: 36px; height: 26px; border: none; padding: 0; background: none; cursor: pointer; flex: 0 0 auto; }
+.st-field-controls .wfmu-btn { flex: 0 0 auto; padding: 5px 11px; font-size: 12px; white-space: nowrap; }
+.st-field-controls .st-prop-reset { padding: 5px; }
+.st-unit { font-size: 12px; opacity: 0.8; flex: 0 0 auto; }
+.st-hint { font-size: 11.5px; opacity: 0.7; line-height: 1.4; }
+
+/* number boxes: no spinner arrows (type a value, or scroll the mouse wheel over it) */
+.st-field-controls input[type="number"], .st-row input[type="number"] { -moz-appearance: textfield; }
+.st-field-controls input[type="number"]::-webkit-inner-spin-button, .st-field-controls input[type="number"]::-webkit-outer-spin-button,
+.st-row input[type="number"]::-webkit-inner-spin-button, .st-row input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Chart style picker: a custom dropdown so its list can be limited to the height of its section
+   (a native <select> popup can't be). A thin scrollbar and a fade at the bottom hint that it scrolls. */
+.st-chart-section { position: relative; }
+.st-dd-btn { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; background: #171b23; border: 1px solid #2a303c; color: inherit; border-radius: 5px; padding: 6px 9px; font-size: 12.5px; cursor: pointer; }
+.st-dd-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-dd-btn svg { flex: 0 0 auto; opacity: 0.8; transition: transform 0.15s ease; }
+.st-dd-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.st-dd-btn:focus-visible { outline: 2px solid #5ec8d0; outline-offset: 1px; }
+.st-dd-list { position: absolute; z-index: 20; margin: 0; padding: 4px; list-style: none; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; background: #12161d; border: 1px solid #2a303c; border-radius: 6px; box-shadow: 0 8px 22px rgba(0,0,0,0.45); }
+.st-dd-list[hidden] { display: none; }
+/* its scrollbar is the global thin one from ui.css (1px, 2px on hover); the fade below hints that there is more */
+.st-dd-list.st-dd-more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); }
+.st-dd-item { padding: 6px 9px; border-radius: 4px; font-size: 12.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-dd-item:hover, .st-dd-item.st-dd-active { background: rgba(94,200,208,0.16); }
+.st-dd-item.st-dd-selected { color: #5ec8d0; font-weight: 600; }
+.st-chart-preview { margin: 4px 0 6px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: rgba(0,0,0,0.28); padding: 4px; overflow: hidden; }
+.st-chart-preview .wfmu-chart-wrap { height: 118px; }
+
+/* a chart element the active chart style never draws is hidden (card + sidebar entry) */
+[data-style-hidden] { display: none !important; }
+
+/* glow preview in Misc: plain text (not a link), visible on every shade, glows on hover with the live intensity */
+.st-glow-demo { display: inline-block; align-self: flex-start; margin-top: 4px; font-size: 13px; color: #5ec8d0; cursor: default; transition: text-shadow 0.15s ease; }
+.st-glow-demo:hover { text-shadow: 0 0 var(--wfmu-glow-r, 4.7px) color-mix(in srgb, currentColor var(--wfmu-glow-a, 56%), transparent); }
+.st-dim-demo { display: inline-block; align-self: flex-start; margin-top: 4px; font-size: 13px; color: #5ec8d0; cursor: default; opacity: var(--wfmu-dim-o, 1); transition: opacity 0.15s ease; }
+.st-dim-demo:hover { opacity: 1; }
+
+/* Misc: its parts are separated by the same tiny dashed line the Chart Appearance options use, each with a small title
+   (smaller than the section's own). settings.js lets Misc take over the free slots of its grid row; its parts then flow
+   into as many columns as it spans (--misc-cols), so a wide Misc is shorter. */
+.st-sub-title { margin: 0 0 1px; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; color: #e9f2fb; opacity: 0.92; } /* between the context text (11.5px) and the section title (12.5px) */
+.st-misc-body { column-count: var(--misc-cols, 1); column-gap: 24px; column-rule: 1px dashed rgba(255,255,255,0.14); }
+.st-misc-part { break-inside: avoid; margin-bottom: 0; padding: 0 0 10px; border-bottom: 1px dashed rgba(255,255,255,0.16); }
+.st-misc-part + .st-misc-part { padding-top: 10px; }
+.st-misc-part:last-child { border-bottom: none; padding-bottom: 0; }
+
+/* options of the active chart style */
+.st-chart-opts { margin-top: 10px; border-top: 1px dashed rgba(255,255,255,0.16); padding-top: 10px; }
+.st-chart-opts:empty { display: none; }
+.st-opts-title { font-size: 12px; font-weight: 700; margin-bottom: 8px; color: #e9f2fb; }
+.st-chk { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; cursor: pointer; flex: 1 1 auto; }
+.st-chk input { margin: 0; }
+
+/* ---- leaf cards: 3 columns, fewer when their box gets narrow ---- */
+.st-group-body { container-type: inline-size; }
+.st-leaf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.st-leaf-grid:last-child { margin-bottom: 0; }
+@container (max-width: 800px) { .st-leaf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 520px) { .st-leaf-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.st-leaf-card {
+  scroll-margin-top: 90px; background: #090e12;
+  border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 10px 12px;
+  min-width: 0;
+}
+.st-leaf-card.st-own-card { border-style: dashed; background: rgba(18,21,28,0.7); }
+
+/* header row: [toggle] name [reset] — all close together */
+.st-node-row { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.st-leaf-card > .st-crumb { margin-bottom: 6px; }
+.st-node-toggle { display: inline-flex; align-items: center; flex-shrink: 0; }
+.st-node-toggle-input { width: 26px; height: 14px; appearance: none; background: #2a303c; border-radius: 7px; position: relative; cursor: pointer; outline: none; transition: background 0.15s; flex-shrink: 0; margin: 0; }
+.st-node-toggle-input::before { content: ''; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #9aa4b2; transition: transform 0.15s, background 0.15s; }
+.st-node-toggle-input:checked { background: rgba(94,200,208,0.35); }
+.st-node-toggle-input:checked::before { transform: translateX(12px); background: #5ec8d0; }
+.st-node-label { font-size: 13px; font-weight: 600; color: #e6e8eb; }
+
+.st-reset-icon, .st-prop-reset {
+  background: none; border: 1px solid rgba(255,255,255,0.12); color: #9aa4b2;
+  padding: 3px; border-radius: 5px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.st-reset-icon:hover, .st-prop-reset:hover { color: #ff8a8a; border-color: #ff8a8a; }
+
+/* property rows are compact so three cards fit side by side */
+.st-node-properties { display: grid; grid-template-columns: 1fr; gap: 3px; }
+.st-node-properties .st-row { margin-bottom: 3px; gap: 5px; flex-wrap: nowrap; font-size: 12px; }
+.st-node-properties .st-row label { min-width: 0; width: 92px; flex-shrink: 0; font-size: 11.5px; }
+.st-node-properties .st-row input[type="range"] { flex: 1 1 auto; min-width: 50px; max-width: 150px; }
+.st-node-properties .st-row input[type="number"] { width: 58px; padding: 3px 2px; text-align: center; -moz-appearance: textfield; }
+.st-node-properties .st-row input[type="number"]::-webkit-inner-spin-button,
+.st-node-properties .st-row input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.st-node-properties .st-row select { flex: 1 1 auto; min-width: 0; max-width: 150px; font-size: 11.5px; }
+.st-node-properties .st-mode-toggle { display: flex; gap: 6px; align-items: center; margin-bottom: 2px; }
+.st-mode-toggle button:not(.st-prop-reset) { font-size: 11px; padding: 3px 10px; border-radius: 5px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); color: #9aa4b2; cursor: pointer; }
+.st-mode-toggle button.active { color: #5ec8d0; border-color: #5ec8d0; }
+.st-grad-row { display: none !important; }
+.st-grad-row.show { display: flex !important; }
+.st-extra-block { border-top: 1px dashed rgba(255,255,255,0.1); margin-top: 6px; padding-top: 8px; }
+.st-extra-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px; opacity: 0.6; margin-bottom: 4px; }
+
+.st-progress-wrap { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 6px 0; }
+.st-progress-fill { height: 100%; transition: width 0.2s; }
+
+/* ---- sidebar click: the clicked section's border fades in and out in the highlight colour (Misc > Highlight colour):
+   two slow, smooth pulses over 2.4 s (each fade takes 0.6 s in and 0.6 s out, so it reads as calm, not hurried).
+   An inner outline (drawn above the contents, so nothing can cover it) plus a soft outer glow. ---- */
+:root { --st-flash: #39ff14; }
+.st-flash { outline: 4px solid transparent; outline-offset: -4px; animation: st-flash-blink 2.4s ease-in-out both; }
+@keyframes st-flash-blink {
+  0%, 50%, 100% { outline-color: transparent; box-shadow: 0 0 0 0 transparent; }
+  25%, 75% { outline-color: var(--st-flash); box-shadow: 0 0 18px 3px var(--st-flash); }
+}
+@media (prefers-reduced-motion: reduce) { .st-flash { animation: none; outline-color: var(--st-flash); } }
+
+/* ---- narrow window: the sidebar slides out of the way and a thin bar stays on the left edge (see S.initSidebarCollapse). 1016px is about
+   where the boxes' small cards would be down to ONE column next to the 316px sidebar. Keep this number in step with settings.js. ---- */
+@media (max-width: 1016px) {
+  .st-side-nav { transform: translateX(-100%); visibility: hidden; z-index: 1500; transition: transform 0.4s ease, visibility 0s 0.4s; }
+  html.wfmu-sb-open .st-side-nav { transform: none; visibility: visible; transition: transform 0.4s ease, visibility 0s; box-shadow: 10px 0 30px rgba(0,0,0,0.5); }
+  .st-content { margin-left: 40px; }
+}
+
+/* ---- the small "?" info icon in the top-right corner of every section, sub-section and element card (hover = short description) ---- */
+.st-group, .st-leaf-card, .st-section, .st-misc-part, .st-chart-opts { position: relative; }
+.st-info { position: absolute; top: 9px; right: 10px; z-index: 3; display: inline-flex; line-height: 0; color: #e9f2fb; opacity: 0.62; cursor: help; }
+.st-info:hover { opacity: 1; }
+.st-info svg { width: 15px; height: 15px; display: block; }
+.st-misc-part > .st-info, .st-chart-opts > .st-info { top: 1px; right: 0; }
+.st-misc-part:not(:first-child) > .st-info { top: 11px; }
+/* keep the titles clear of the icon */
+.st-group > .st-group-head { padding-right: 26px; }
+.st-section > h2 { padding-right: 24px; }
+.st-leaf-card .st-node-row { padding-right: 22px; }
+.st-misc-part .st-sub-title, .st-chart-opts .st-opts-title { padding-right: 20px; }
+
+/* ---- red asterisk beside the title of every setting that differs from the preset it started from (see settings.js refreshDirty) ---- */
+.st-dirty::after { content: ' *'; color: #ff4d4d; font-weight: 800; text-transform: none; letter-spacing: 0; }
+.st-star { color: #ff4d4d; font-weight: 800; flex: 0 0 auto; line-height: 1; margin-left: 2px; }
+.st-auto { font-size: 10px; opacity: 0.55; flex: 0 0 auto; }
+.st-star[hidden] { display: none; }
+.st-leaf-card .st-node-label.st-dirty::after, .st-group-label.st-dirty::after { text-shadow: 0 0 6px rgba(255,77,77,0.55); }
+
+/* ---- presets: small icon buttons (rename = grey pencil, apply = green tick, delete = red cross) ---- */
+.st-icon-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: 6px; cursor: pointer; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); }
+.st-icon-btn svg { display: block; }
+.st-icon-btn.st-ib-edit { color: #9aa4b2; }
+.st-icon-btn.st-ib-apply { color: #4ade80; border-color: rgba(74,222,128,0.4); }
+.st-icon-btn.st-ib-delete { color: #ff6b6b; border-color: rgba(255,107,107,0.4); }
+.st-icon-btn:hover:not(:disabled) { background: rgba(255,255,255,0.1); }
+.st-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.st-field-controls input.st-preset-rename { flex: 1 1 auto; min-width: 0; background: #171b23; border: 1px solid #5ec8d0; color: inherit; border-radius: 5px; padding: 5px 7px; font-size: 12.5px; }

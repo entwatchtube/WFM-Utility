@@ -1,0 +1,135 @@
+/* ============================================================
+   WFM Utility — shared UI base (loaded by every page)
+   Structural CSS only. Actual colors/gradients/opacity/sizing
+   are applied per-element via inline styles from theme-schema.js
+   so nothing here fights with the theme system.
+   ============================================================ */
+* { box-sizing: border-box; }
+body.wfmu-page { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #0d0f14; color: #e6e8eb; }
+
+.wfmu-nav-bar { display: flex; gap: 10px; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.wfmu-nav-icon { text-decoration: none; font-size: 18px; padding: 4px 8px; border-radius: 6px; }
+.wfmu-nav-icon:hover { background: rgba(255,255,255,0.08); }
+
+/* ---- gradient border (theme-schema.js sets the --wfmu-gb-* variables on the element). The ring is a ::before that
+   follows the element's own border-radius; a mask cuts it down to the border thickness. ---- */
+.wfmu-gb::before {
+  content: ''; position: absolute; inset: var(--wfmu-gb-inset, 0px); box-sizing: border-box; padding: var(--wfmu-gb-bw, 1px);
+  border-radius: inherit; pointer-events: none; z-index: 1;
+  background-image: var(--wfmu-gb-img); background-position: var(--wfmu-gb-pos); background-size: var(--wfmu-gb-size); background-repeat: no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* Items 1 & 2: page-switcher links meant to live inside a page's own fixed
+   sidebar instead of a separate top bar (which scrolls out of view on tall
+   pages like Trade Flip and Settings — the actual root cause, since the top
+   bar never had any sticky/fixed rule to begin with). Shared here so Settings
+   and Trade Flip render it identically. */
+.wfmu-nav-side-group { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.wfmu-nav-icon-side { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 6px; text-decoration: none; color: #9aa4b2; font-size: 12.5px; border-left: 2px solid transparent; white-space: nowrap; }
+.wfmu-nav-icon-side:hover { color: #e6e8eb; background: rgba(255,255,255,0.05); }
+/* Same look as the Settings sidebar: padded links, and the page you are on is highlighted (teal text + tint + teal left bar).
+   !important because the nav_icon theme writes inline colours / padding on these links. */
+.wfmu-nav-icon-side { padding: 7px 10px !important; border-left: 2px solid transparent !important; }
+.wfmu-nav-icon-side.wfmu-nav-side-active { color: #5ec8d0 !important; background: rgba(94,200,208,0.14) !important; font-weight: 600; border-left-color: #5ec8d0 !important; }
+.wfmu-nav-ic { font-size: 15px; }
+/* the page links in a sidebar always stay stacked (they are a sidebar navigation, however narrow the window gets) */
+
+/* ---- narrow-window sidebar bar (created by S.initSidebarCollapse in shared.js) ----
+   Each page's own stylesheet decides, with a media query at ITS breakpoint, where its sidebar sits (off-screen, sliding in
+   over the page while html has .wfmu-sb-open); this is the thin bar that stays on the left edge, and rides on the
+   sidebar's right edge while the sidebar is open. */
+.wfmu-sb-handle { display: none; }
+html.wfmu-sb-narrow .wfmu-sb-handle {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  position: fixed; top: 0; bottom: 0; left: 0; width: 40px; z-index: 2000; box-sizing: border-box;
+  background: #12151c; box-shadow: inset -1px 0 0 rgba(255,255,255,0.08); /* the edge line is an inset shadow, not a border: a border is a thin strip of the bar that is not part of the (inactive) icon strip */
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+html.wfmu-sb-narrow.wfmu-sb-open .wfmu-sb-handle { transform: translateX(var(--wfmu-sb-w, 316px)); box-shadow: inset -1px 0 0 rgba(255,255,255,0.08), 6px 0 18px rgba(0,0,0,0.35); }
+.wfmu-sb-h-nav { position: relative; width: 100%; height: 122px; flex: 0 0 auto; } /* the icon strip: the height is set from the sidebar's own link rows (S.initSidebarCollapse) */
+.wfmu-sb-h-link { position: absolute; left: 3px; width: 34px; top: 10px; height: 34px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 15px; line-height: 1; color: #9aa4b2; text-decoration: none; border: 1px solid transparent; }
+.wfmu-sb-h-link:nth-child(2) { top: 46px; }
+.wfmu-sb-h-link:nth-child(3) { top: 82px; }
+.wfmu-sb-h-link:hover { background: rgba(255,255,255,0.06); }
+/* the page you are on: same teal highlight as the sidebar's own links */
+.wfmu-sb-h-link.wfmu-sb-h-active { background: rgba(94,200,208,0.14); border-color: rgba(94,200,208,0.55); }
+body.wfmu-page .wfmu-sb-h-link.wfmu-sb-h-active { opacity: 1; }
+.wfmu-sb-h-toggle { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); height: 44px; display: flex; align-items: center; justify-content: center; padding: 0; background: none; border: none; cursor: pointer; }
+.wfmu-sb-h-toggle img { width: 24px; height: 24px; display: block; pointer-events: none; transition: transform 0.4s ease; opacity: 0.9; }
+.wfmu-sb-h-toggle:hover img { opacity: 1; filter: drop-shadow(0 0 4px rgba(47,214,140,0.7)); }
+/* open: the arrows point back towards the sidebar's edge (= click to close) */
+html.wfmu-sb-open .wfmu-sb-h-toggle img { transform: scaleX(-1); }
+
+.wfmu-btn { border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); color: #e6e8eb; }
+.wfmu-link-btn { background: none; border: none; color: #5ec8d0; font-size: 11px; cursor: pointer; padding: 0; }
+
+.wfmu-empty { color: #9aa4b2; font-size: 12px; padding: 10px 0; }
+
+.wfmu-search-box { width: 100%; padding: 8px 10px; background: #171b23; border: 1px solid #2a303c; color: #e6e8eb; border-radius: 6px; font-size: 13px; }
+
+/* Rich hover card (replaces native title tooltips; also used by the chart hover). */
+.wfmu-tip {
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 320px;
+  background: rgba(22,23,34,0.97);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font: 12.5px/1.45 "Segoe UI", system-ui, sans-serif;
+  color: #b6bac9;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+  pointer-events: none;
+}
+.wfmu-tip[hidden] { display: none; }
+/* a card pinned open by a click (data-wfmu-tip-pin): it can be clicked into and its text selected */
+.wfmu-tip.wfmu-tip-pinned { pointer-events: auto; user-select: text; cursor: auto; max-height: calc(100vh - 16px); overflow-y: auto; }
+.wfmu-tip-title { color: #fff; font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.wfmu-tip-line + .wfmu-tip-line { margin-top: 4px; }
+/* a small line at the bottom right of a hover card (§> lines), e.g. the character count of a whisper */
+.wfmu-tip-foot { text-align: right; font-size: 11px; font-weight: 700; margin-top: 8px !important; }
+.wfmu-hit-area { cursor: crosshair; }
+.wfmu-ducat-img { image-rendering: auto; }
+
+/* Top nav: icons sit together at the left (they used to be stretched to equal shares). */
+.wfmu-nav-bar { display: flex; align-items: center; justify-content: flex-start; gap: 6px; }
+.wfmu-nav-bar .wfmu-nav-icon { flex: 0 0 auto; width: auto; }
+
+/* No underlines anywhere on extension pages. (The only underlined text in the extension is the Updater's
+   "Last run" line in the page widget, which uses a dotted border-bottom, see content.css.) */
+body.wfmu-page, body.wfmu-page * { text-decoration: none !important; }
+
+/* Clickable things: the text / icon itself glows a little on hover (not the box around it). */
+body.wfmu-page a, body.wfmu-page button { transition: text-shadow 0.15s ease; }
+body.wfmu-page a:hover, body.wfmu-page button:not(:disabled):hover, body.wfmu-page [role="button"]:hover { text-shadow: 0 0 var(--wfmu-glow-r, 4.7px) color-mix(in srgb, currentColor var(--wfmu-glow-a, 56%), transparent); }
+body.wfmu-page button:not(:disabled):hover svg { filter: drop-shadow(0 0 calc(var(--wfmu-glow-r, 4.7px) * 0.6) color-mix(in srgb, currentColor var(--wfmu-glow-a, 56%), transparent)); }
+
+/* Scrollbars — the same custom one everywhere (extension pages AND warframe.market, replacing the site's wide one).
+   The bar is a constant 6px column (so nothing shifts or flickers); its thumb is drawn 1px wide and fills the whole
+   6px while the pointer is over the thumb/bar (plain CSS :hover on the thumb, no scripts). !important because the
+   site styles its own scrollbar; scrollbar-width / scrollbar-color are forced to auto because Chrome ignores
+   ::-webkit-scrollbar when they are set. */
+html, * { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+::-webkit-scrollbar { width: 6px !important; height: 6px !important; background: var(--wfmu-sb-track, #000) !important; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--wfmu-sb-track, #000) !important; }
+::-webkit-scrollbar-button { display: none !important; width: 0 !important; height: 0 !important; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.32) !important; background-clip: padding-box !important; border-radius: 3px !important; }
+::-webkit-scrollbar-thumb:vertical { border: 0 solid transparent !important; border-left-width: 3px !important; border-right-width: 2px !important; }
+::-webkit-scrollbar-thumb:horizontal { border: 0 solid transparent !important; border-top-width: 3px !important; border-bottom-width: 2px !important; }
+::-webkit-scrollbar-thumb:hover { border-width: 0 !important; background: rgba(255,255,255,0.55) !important; background-clip: padding-box !important; }
+
+/* clickable text/icons are dimmed a little until hovered (Settings > General > Misc > Dim); the strength comes from
+   --wfmu-dim-o. Only text-like clickables, so buttons with their own background are not made see-through. */
+body.wfmu-page :is(a, .wfmu-link-btn, .wfmu-nav-icon) { opacity: var(--wfmu-dim-o, 1); transition: opacity 0.15s ease, text-shadow 0.15s ease; }
+body.wfmu-page :is(a, .wfmu-link-btn, .wfmu-nav-icon):hover { opacity: 1; }
+body.wfmu-page .st-side-nav a, body.wfmu-page #st-side-nav a, body.wfmu-page .wfmu-nav-side-group a { opacity: 1; }
+
+/* number boxes everywhere: no spinner arrows (type a value, or use the mouse wheel where supported) */
+body.wfmu-page input[type="number"] { -moz-appearance: textfield; }
+body.wfmu-page input[type="number"]::-webkit-inner-spin-button, body.wfmu-page input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* fuzzy-search suggestion lists: the typed letters are highlighted */
+.wfmu-ac b { color: #5ec8d0; font-weight: 700; }

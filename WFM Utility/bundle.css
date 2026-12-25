@@ -1,0 +1,111 @@
+.bf-layout { display: flex; height: 100vh; }
+.bf-side-nav-pages { margin: -4px -4px 12px; flex: 0 0 auto; }
+.bf-sidebar { width: 316px; flex-shrink: 0; padding: 14px; display: flex; flex-direction: column; overflow-y: auto; border-right: 1px solid rgba(255,255,255,0.08); }
+.bf-sidebar-head { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 8px; flex: 0 0 auto; }
+.bf-count { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 1px 8px; font-size: 11px; }
+.bf-select-row { display: flex; gap: 10px; margin-bottom: 6px; flex: 0 0 auto; }
+/* the watchlist takes every pixel the docked controls below it leave free, and scrolls only when it really is full */
+.bf-watchlist { list-style: none; margin: 0 0 10px; padding: 0; flex: 1 1 auto; min-height: 90px; overflow-y: auto; }
+.bf-dock { flex: 0 0 auto; margin-top: auto; }
+.bf-watchlist li { display: flex; align-items: flex-start; gap: 6px; padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.bf-wl-row { display: flex; align-items: flex-start; gap: 6px; flex: 1; cursor: pointer; }
+.bf-wl-name { font-weight: 600; font-size: 13px; }
+.bf-wl-price { font-size: 11px; opacity: 0.7; margin-top: 1px; }
+.bf-wl-remove { background: none; border: none; color: #ff8a8a; cursor: pointer; font-size: 12px; }
+
+.bf-suggest-box { position: relative; }
+.bf-suggest-box div { padding: 6px 8px; font-size: 12.5px; cursor: pointer; }
+.bf-suggest-box div:hover, .bf-suggest-box div.active { background: rgba(255,255,255,0.08); }
+
+.bf-controls { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.bf-controls select { width: 100%; padding: 6px 8px; border-radius: 6px; font-size: 12px; background: #171b23; border: 1px solid #2a303c; color: inherit; }
+.bf-status-filters { display: flex; gap: 10px; font-size: 12px; }
+.bf-status-filters label { display: flex; align-items: center; gap: 4px; }
+.bf-threshold-label { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.bf-threshold-label select { flex: 1; }
+/* "Exact" tick, then the Threshold label + a narrow dropdown on the same row */
+.bf-threshold-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; }
+.bf-exact-label { display: flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
+.bf-threshold-row .bf-threshold-label { flex: 0 0 auto; }
+.bf-threshold-row .bf-threshold-label select { flex: 0 0 auto; width: 88px; }
+.bf-btn-row { display: flex; gap: 6px; }
+.bf-btn-row button { flex: 1; }
+
+.bf-main { flex: 1; min-width: 0; padding: 20px 26px; overflow-y: auto; container-type: inline-size; container-name: bfmain; }
+.bf-main h1 { margin: 0 0 8px; font-size: 20px; }
+.bf-summary { font-size: 13px; margin-bottom: 10px; }
+.bf-status { font-size: 12px; min-height: 16px; margin-bottom: 8px; }
+/* deal cards: a grid filled left to right, then top to bottom (column count: Settings > General > Bundle Finder) */
+.bf-results { display: grid; grid-template-columns: repeat(var(--bf-cols, 2), minmax(0, 1fr)); gap: 14px; align-items: start; }
+.bf-results > .wfmu-empty { grid-column: 1 / -1; }
+@container bfmain (max-width: 1250px) { .bf-results[data-cols="3"], .bf-results[data-cols="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container bfmain (max-width: 820px) { .bf-results { grid-template-columns: minmax(0, 1fr) !important; } }
+
+.bf-deal-card { border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+.bf-deal-header { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px; padding: 10px 14px 6px; } /* bottoms aligned: everything in the row is the same distance above the line under it */
+.bf-deal-header > * { flex: 0 0 auto; }
+.bf-deal-header a { text-decoration: none; color: inherit; font-weight: 700; }
+.bf-deal-header a:hover { text-decoration: underline; }
+.bf-badge { font-size: 10px; font-weight: 700; border-radius: 4px; padding: 2px 7px; white-space: nowrap; }
+.bf-deal-meta { margin-left: auto; font-size: 11.5px; white-space: nowrap; }
+/* cross-platform players: the logo (a mask coloured by Settings > Cross-platform logo) sits right before the name, and the
+   platform tag has the platform's own colour at low strength behind it (Settings > Platform tag) */
+.bf-xplat-logo { display: inline-block; flex: 0 0 auto; width: 1.3em; height: 1.3em; margin-right: -3px; background-color: currentColor; -webkit-mask: var(--bf-xplat-logo) center / contain no-repeat; mask: var(--bf-xplat-logo) center / contain no-repeat; }
+.bf-platform { --pf: #8a8f98; display: inline-block; padding: 1px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; border: 1px solid rgba(255,255,255,0.12); background: color-mix(in srgb, var(--pf) calc(var(--wfmu-bg-a, 0.45) * 100%), transparent); }
+.bf-platform[data-platform="ps4"] { --pf: var(--wfmu-pf-ps4, #006FCD); }
+.bf-platform[data-platform="pc"] { --pf: var(--wfmu-pf-pc, #0078D4); }
+.bf-platform[data-platform="xbox"] { --pf: var(--wfmu-pf-xbox, #107C10); }
+.bf-platform[data-platform="switch"] { --pf: var(--wfmu-pf-switch, #E4000F); }
+.bf-platform[data-platform="mobile"] { --pf: var(--wfmu-pf-mobile, #a277eb); }
+.bf-more { grid-column: 1 / -1; justify-self: center; margin: 6px 0 24px; padding: 8px 22px; }
+.bf-copy-btn { width: auto; white-space: nowrap; padding-top: 3px; padding-bottom: 3px; } /* as tall as the name / badges, so every item in the header row is the same distance above the line */
+.bf-deal-sep { height: 3px; margin: 0 14px 4px; border-radius: 2px; background: #a3a3a3; } /* the bar under the card header (Settings > Deal card: line under the header) */
+.bf-deal-items { padding: 2px 14px 8px; }
+/* item row = [rank box space] [name + details ........ price]; the thin line sits under the name part only, like the mock-up */
+.bf-deal-item-row { display: flex; align-items: stretch; font-size: 12.5px; padding: 0; border-bottom: none; }
+.bf-rank-slot { flex: 0 0 auto; display: flex; align-items: center; width: calc(2.5em * var(--bf-chip-fs, 1) * var(--bf-chip-ws, 1)); margin-right: 12px; }
+.bf-no-slot .bf-rank-slot { display: none; }
+.bf-item-body { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--bf-row-line, rgba(255,255,255,0.28)); }
+.bf-deal-item-row:last-child .bf-item-body { border-bottom: none; }
+.bf-item-name { min-width: 0; overflow-wrap: anywhere; }
+.bf-item-extras { margin-left: 9px; font-size: 0.92em; white-space: normal; }
+.bf-item-price { flex: 0 0 auto; font-weight: 600; white-space: nowrap; }
+/* rank box: colour comes from the tier (Settings > Rank box ...), text colour / size from the same card */
+.bf-rank-chip { --rk: #8f949d; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 1.3em; border-radius: 5px; font-weight: 400; line-height: 1; letter-spacing: 0.2px; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,0.7); background: linear-gradient(180deg, color-mix(in srgb, var(--rk) 78%, #fff) 0%, var(--rk) 100%); border: 1px solid color-mix(in srgb, var(--rk) 65%, #fff); box-shadow: 0 0 8px color-mix(in srgb, var(--rk) 38%, transparent); }
+.bf-rank-chip[data-tier="r0"] { --rk: var(--wfmu-rk-r0, #8f949d); }
+.bf-rank-chip[data-tier="red"] { --rk: var(--wfmu-rk-red, #ef4444); }
+.bf-rank-chip[data-tier="orange"] { --rk: var(--wfmu-rk-orange, #f59e0b); }
+.bf-rank-chip[data-tier="yellow"] { --rk: var(--wfmu-rk-yellow, #f4d90f); }
+.bf-rank-chip[data-tier="blue"] { --rk: var(--wfmu-rk-blue, #3b8eea); }
+.bf-rank-chip[data-tier="max"] { --rk: var(--wfmu-rk-max, #2fd64a); }
+/* Item 10 regression: the item-name links were added as plain <a> tags with
+   no color rule, so they fell back to the browser's default link blue/purple
+   against the dark theme — unlike the seller-name links and deal-header
+   links, which both explicitly set color:inherit. Same fix here. */
+.bf-deal-item-row a, .bf-wl-name { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 3px; }
+.bf-deal-item-row a:hover, .bf-wl-name:hover { text-decoration-color: currentColor; }
+.bf-copy-btn.copied { color: #4ade80 !important; border-color: #4ade80 !important; }
+/* the too-long-whisper warning: a window over the page (Settings > Too-long whisper warning) */
+.bf-warn-overlay { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.62); }
+.bf-warn-card { box-sizing: border-box; width: min(660px, 100%); max-height: 88vh; overflow-y: auto; padding: 18px 22px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: #12151c; color: #e6e8eb; font-size: 13px; line-height: 1.5; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+.bf-warn-card h3 { margin: 0 0 10px; font-size: 1.15em; color: #f4c542; }
+.bf-warn-card p { margin: 0 0 10px; }
+.bf-warn-parts { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
+.bf-warn-part { border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 8px 10px; background: rgba(255,255,255,0.04); }
+.bf-warn-part-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-weight: 700; font-size: 0.92em; }
+.bf-warn-part-head .wfmu-btn { padding: 3px 10px; font-size: 0.92em; }
+.bf-warn-part-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95em; user-select: all; }
+.bf-warn-note { font-size: 0.9em; opacity: 0.75; }
+.bf-warn-ask { font-weight: 700; }
+.bf-warn-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.bf-warn-actions .wfmu-btn { min-width: 84px; }
+.wfmu-dim { opacity: 0.65; font-size: 0.9em; }
+
+/* Narrow window: the sidebar leaves the layout and becomes the thin bar on the left edge (see S.initSidebarCollapse). 1188px is where
+   the deal cards would drop to ONE column next to the 316px sidebar (2 columns need > 820px of cards + 52px page padding + 316px
+   sidebar); with the sidebar out of the way the cards get the room back. Keep this number in step with bundle.js. */
+@media (max-width: 1188px) {
+  .bf-sidebar { position: fixed; top: 0; left: 0; bottom: 0; z-index: 1500; transform: translateX(-100%); visibility: hidden; transition: transform 0.4s ease, visibility 0s 0.4s; }
+  html.wfmu-sb-open .bf-sidebar { transform: none; visibility: visible; transition: transform 0.4s ease, visibility 0s; box-shadow: 10px 0 30px rgba(0,0,0,0.5); }
+  .bf-main { margin-left: 40px; }
+}

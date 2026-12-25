@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WFM Utility — Auto Updater Log</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { padding: 20px 24px; margin: 0; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .logs-sub { font-size: 12px; opacity: 0.65; margin-bottom: 16px; }
+  /* date heading, then every run is separated from the previous one by a page-wide line; newest run on top */
+  .logs-date-sep { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.75; margin: 22px 0 0; }
+  .logs-run-sep { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; border-top: 1px solid rgba(255,255,255,0.28); margin: 14px 0 10px; padding-top: 8px; }
+  .logs-run-title { font-size: 13px; font-weight: 700; }
+  .logs-run-stats { font-size: 11.5px; opacity: 0.7; }
+  .logs-run-stats .ok { color: #4ade80; } .logs-run-stats .fail { color: #ff6b6b; } .logs-run-stats .skip { color: #f4c542; }
+  /* the entries of ONE run fill a grid row by row, in the order the orders were updated */
+  .logs-run { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 20px; margin-bottom: 6px; }
+  @media (max-width: 1500px) { .logs-run { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 1180px) { .logs-run { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 820px)  { .logs-run { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px)  { .logs-run { grid-template-columns: minmax(0, 1fr); } }
+  .logs-entry { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); min-width: 0; }
+  .logs-time { font-size: 11px; opacity: 0.6; }
+  .logs-msg { font-size: 13px; margin-top: 1px; overflow-wrap: anywhere; }
+  .logs-msg.ok { color: var(--wfmu-log-ok, #4ade80); }
+  .logs-msg.fail { color: var(--wfmu-log-fail, #ff6b6b); }
+  .logs-msg.skip { color: var(--wfmu-log-skip, #f4c542); }
+  .logs-msg.info { color: var(--wfmu-log-info, #9aa4b2); }
+  .logs-msg.warn { color: var(--wfmu-log-skip, #f4c542); font-weight: 600; }
+  /* "Only visible: active / inactive" note in a run's header line */
+  .logs-run-flag { font-size: 11.5px; }
+  .logs-run-flag.on { color: var(--wfmu-log-flag-on, #7ec8e3); }
+  .logs-run-flag.off { color: var(--wfmu-log-flag-off, #9aa4b2); }
+  #logs-clear { margin-top: 4px; }
+  .logs-empty { opacity: 0.5; font-style: italic; padding: 20px 0; }
+</style>
+</head>
+<body class="wfmu-page">
+  <h1 class="logs-title">Auto Updater — Session Log</h1>
+  <p class="logs-sub" id="logs-last-run"></p>
+  <p class="logs-sub">Per-item entries reset when the browser restarts (chrome.storage.session). Newest run on top — the further down you scroll, the older the run. Failed orders show the reason.</p>
+  <button id="logs-clear" class="wfmu-btn">Clear log</button>
+  <div id="logs-list"></div>
+  <script src="theme-schema.js"></script>
+  <script src="shared.js"></script>
+  <script src="logs.js"></script>
+</body>
+</html>

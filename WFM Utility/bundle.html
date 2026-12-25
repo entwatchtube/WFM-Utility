@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WFM Utility — Bundle Finder</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="bundle.css">
+</head>
+<body class="wfmu-page">
+  <div class="bf-layout">
+    <aside class="bf-sidebar" data-wfmu-theme="bf_sidebar">
+      <div id="bf-side-nav-pages" class="bf-side-nav-pages"></div>
+      <div class="bf-sidebar-head" data-wfmu-theme="bf_sidebar_head">
+        <span>Watchlist</span>
+        <span id="bf-count" class="bf-count">0</span>
+      </div>
+      <div class="bf-select-row">
+        <button class="wfmu-link-btn" id="bf-select-all">Select all</button>
+        <button class="wfmu-link-btn" id="bf-select-none">Select none</button>
+        <button class="wfmu-link-btn" id="bf-select-invert" title="Ticked items become unticked and unticked items become ticked">Invert</button>
+      </div>
+      <ul id="bf-watchlist" class="bf-watchlist"></ul>
+
+      <!-- docked to the bottom of the sidebar: the watchlist above takes all the room that is left -->
+      <div class="bf-dock">
+      <input type="text" id="bf-item-search" class="wfmu-search-box" data-wfmu-theme="bf_search_input" placeholder="Add item… (Enter or click)" autocomplete="off">
+      <div class="bf-suggest-box" id="bf-suggest-box"></div>
+
+      <div class="bf-controls">
+        <select id="bf-order-type" data-wfmu-theme="bf_filters">
+          <option value="sell">I want to BUY (show sellers)</option>
+          <option value="buy">I want to SELL (show buyers)</option>
+        </select>
+        <select id="bf-platform" data-wfmu-theme="bf_filters">
+          <option value="pc">PC</option>
+          <option value="ps4">PlayStation</option>
+          <option value="xbox">Xbox</option>
+          <option value="switch">Switch</option>
+        </select>
+        <div class="bf-status-filters" data-wfmu-theme="bf_filters">
+          <label><input type="checkbox" class="bf-status-chk" value="ingame" checked> In-game</label>
+          <label><input type="checkbox" class="bf-status-chk" value="online" checked> Online</label>
+          <label><input type="checkbox" class="bf-status-chk" value="offline" checked> Offline</label>
+        </div>
+        <div class="bf-threshold-row">
+          <label class="bf-exact-label" title="Unticked: the threshold means 'at least N items'. Ticked: only deals with exactly N items."><input type="checkbox" id="bf-exact"> Exact</label>
+          <label class="bf-threshold-label">Threshold <select id="bf-threshold" data-wfmu-theme="bf_filters"></select></label>
+        </div>
+        <div class="bf-btn-row">
+          <button id="bf-search-btn" class="wfmu-btn" data-wfmu-theme="bf_search_btn">🔍 Search</button>
+          <button id="bf-refresh-btn" class="wfmu-btn" data-wfmu-theme="bf_refresh_btn">↻ Refresh</button>
+        </div>
+        <div class="bf-btn-row">
+          <button id="bf-reset-deals-btn" class="wfmu-btn" data-wfmu-theme="bf_reset_deals_btn">Reset deals</button>
+          <button id="bf-reset-list-btn" class="wfmu-btn" data-wfmu-theme="bf_reset_list_btn">Reset list</button>
+        </div>
+      </div>
+      </div>
+    </aside>
+
+    <main class="bf-main">
+      <h1 data-wfmu-theme="bf_title">🎒 Bundle Deals</h1>
+      <div id="bf-summary" class="bf-summary" data-wfmu-theme="bf_summary">Add 2+ items to your watchlist to see bundle deals.</div>
+      <div id="bf-status" class="bf-status" data-wfmu-theme="bf_status"></div>
+      <div id="bf-results" class="bf-results"></div>
+    </main>
+  </div>
+
+  <script src="theme-schema.js"></script>
+  <script src="prime-list.js"></script>
+  <script src="shared.js"></script>
+  <script src="bundle.js"></script>
+</body>
+</html>

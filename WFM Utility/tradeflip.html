@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WFM Utility — Trade Flip</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="tradeflip.css">
+</head>
+<body class="wfmu-page">
+  <nav class="tf-side-nav" id="tf-side-nav" data-wfmu-theme="tf_sidebar">
+    <div id="tf-side-nav-pages"></div>
+    <div class="wfmu-nav-side-group tf-side-scan">
+      <label class="tf-side-label">Min. gap below avg
+        <span class="tf-side-input-row"><input type="number" id="tf-threshold" data-wfmu-theme="tf_side_input" min="1" value="10"><span>p</span></span>
+      </label>
+      <div class="tf-fetch-row" title="Untick to scan statistics only (one request per item, no sellers or supply/demand). Tick to look up the cheapest offline sellers and choose how many to show.">
+        <label class="tf-fetch-label"><input type="checkbox" id="tf-fetch-users" checked> Fetch users</label>
+        <select id="tf-fetch-count" data-wfmu-theme="tf_side_input" aria-label="How many offline sellers to show per item">
+          <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option>
+        </select>
+      </div>
+      <button id="tf-scan-btn" class="wfmu-btn" data-wfmu-theme="tf_scan_btn">🔍 Scan selected lists</button>
+      <span id="tf-estimate" class="wfmu-dim tf-side-estimate"></span>
+      <label class="tf-side-label">Sort
+        <select id="tf-sort" data-wfmu-theme="tf_side_input">
+          <option value="cheapest">Cheapest offline price</option>
+          <option value="savings_desc">Biggest savings</option>
+          <option value="avg_asc">Avg price ↑</option>
+          <option value="avg_desc">Avg price ↓</option>
+          <option value="volume_desc">Volume ↓</option>
+          <option value="volume_asc">Volume ↑</option>
+          <option value="trend_desc">Trend ↑ (rising)</option>
+          <option value="trend_asc">Trend ↓ (falling)</option>
+          <option value="name">Item name A–Z</option>
+          <option value="name_desc">Item name Z–A</option>
+        </select>
+      </label>
+    </div>
+    <div class="wfmu-nav-side-group" id="tf-side-nav-extra">
+      <button class="wfmu-nav-icon-side" id="tf-add-list-btn" data-wfmu-theme="tf_side_links" type="button"><span class="wfmu-nav-ic">+</span><span class="wfmu-nav-lbl">New list</span></button>
+      <button class="wfmu-nav-icon-side" id="tf-builder-toggle" data-wfmu-theme="tf_side_links" type="button"><span class="wfmu-nav-ic">🛠</span><span class="wfmu-nav-lbl">List by MR / ducats</span></button>
+    </div>
+  </nav>
+
+  <main class="tf-main">
+    <h1 data-wfmu-theme="tf_title">💱 Trade Flip Scanner</h1>
+    <p class="tf-desc">Finds items where an offline seller is listing below the current average by your threshold — buy low from them, sell to who's online now. Obvious mispriced listings (1-3p on anything averaging over 8p) are filtered out automatically.</p>
+
+    <div class="tf-lists-section">
+      <div class="tf-lists-header">
+        <h2>Item Lists</h2>
+      </div>
+      <div id="tf-lists" class="tf-lists"></div>
+
+      <div id="tf-builder" class="tf-builder" data-wfmu-theme="tf_builder">
+        <p class="tf-builder-desc">Filters the full Prime item catalog (auto-downloaded, refreshed daily) by mastery rank and/or ducat value, then lets you save the matches as a new list. Leave a filter's value blank to ignore that filter.</p>
+        <div class="tf-builder-row">
+          <label>Mastery rank</label>
+          <select id="tf-mr-cmp">
+            <option value="<">&lt;</option>
+            <option value="<=">&le;</option>
+            <option value="=">=</option>
+            <option value=">=" selected>&ge;</option>
+            <option value=">">&gt;</option>
+          </select>
+          <input type="number" id="tf-mr-value" min="0" max="16" placeholder="e.g. 9">
+        </div>
+        <div class="tf-builder-row">
+          <label>Ducat value</label>
+          <select id="tf-ducat-cmp">
+            <option value="<">&lt;</option>
+            <option value="<=" selected>&le;</option>
+            <option value="=">=</option>
+            <option value=">=">&ge;</option>
+            <option value=">">&gt;</option>
+          </select>
+          <input type="number" id="tf-ducat-value" min="0" placeholder="e.g. 45">
+        </div>
+        <div class="tf-builder-row">
+          <button id="tf-builder-generate" class="wfmu-btn" data-wfmu-theme="tf_scan_btn">Generate</button>
+          <span id="tf-builder-status" class="wfmu-dim"></span>
+        </div>
+        <div id="tf-builder-preview" class="tf-builder-preview"></div>
+        <div class="tf-builder-row" id="tf-builder-save-row" style="display:none">
+          <button id="tf-builder-save" class="wfmu-btn">Save as new list</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tf-status" class="tf-status" data-wfmu-theme="tf_status"></div>
+    <div id="tf-results" class="tf-results"></div>
+  </main>
+
+  <script src="theme-schema.js"></script>
+  <script src="prime-list.js"></script>
+  <script src="shared.js"></script>
+  <script src="tradeflip.js"></script>
+</body>
+</html>
